@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ejercicio 2 - Nombres</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+
+</head>
+<body>
+  <main>
+    <form method="post" action="{{ url_for('process_ej2') }}">
+      <label>Nombre 1 <input name="a" type="text" maxlength="100" required></label><br>
+      <label>Nombre 2 <input name="b" type="text" maxlength="100" required></label><br>
+      <label>Nombre 3 <input name="c" type="text" maxlength="100" required></label><br>
+      <button type="submit">Enviar</button>
+    </form>
+
+    {% if resultado %}
+      <section class="resultado">
+        <h3>Resultado</h3>
+        <p><strong>Nombre con más caracteres:</strong> {{ nombre }}</p>
+        <p><strong>Cantidad de caracteres:</strong> {{ longitud }}</p>
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>

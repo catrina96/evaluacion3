@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ejercicio 1 - Notas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+
+</head>
+<body>
+  <main>
+    <form method="post" action="{{ url_for('process_ej1') }}">
+        <h1>Formulario de notas</h1>
+      <label>Nota 1 <input name="n1" type="number" min="10" max="70" step="0.1" required></label><br>
+      <label>Nota 2 <input name="n2" type="number" min="10" max="70" step="0.1" required></label><br>
+      <label>Nota 3 <input name="n3" type="number" min="10" max="70" step="0.1" required></label><br>
+      <label>Asistencia (%) <input name="asistencia" type="number" min="0" max="100" step="0.1" required></label><br>
+      <button type="submit">Enviar</button>
+    </form>
+
+    {% if resultado %}
+      <section class="resultado">
+        <h3>Resultado</h3>
+        <p><strong>Promedio:</strong> {{ promedio }}</p>
+        <p><strong>Asistencia:</strong> {{ asistencia }}%</p>
+        <p><strong>Estado:</strong> {{ estado }}</p>
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>
